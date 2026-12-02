@@ -1,9 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("last-updated").textContent = ETSY_CONFIG.lastUpdated;
-    document.getElementById("official-fees-link").href = ETSY_CONFIG.officialUrl;
+    const updatedEl = document.getElementById("last-updated");
+    const linkEl = document.getElementById("official-fees-link");
+    if (updatedEl && typeof ETSY_CONFIG !== "undefined") {
+        updatedEl.textContent = ETSY_CONFIG.lastUpdated;
+    }
+    if (linkEl && typeof ETSY_CONFIG !== "undefined") {
+        linkEl.href = ETSY_CONFIG.officialUrl;
+    }
 
     const inputs = document.querySelectorAll("input, select");
-    inputs.forEach(input => input.addEventListener("input", calculateAll));
+    inputs.forEach((input) => {
+        input.addEventListener("input", calculateAll);
+        input.addEventListener("change", calculateAll);
+    });
 
     calculateAll();
 });
@@ -19,26 +28,25 @@ function getSelectedRates() {
     const conversionRate = hasCurrencyConversion ? ETSY_CONFIG.currencyConversionRate : 0;
 
     return {
-        fixedFees: ETSY_CONFIG.listingFee + ETSY_CONFIG.processingFixed, // $0.20 + $0.25 = $0.45
-        baseVariableRate: ETSY_CONFIG.transactionRate + ETSY_CONFIG.processingRate + conversionRate, // 6.5% + 3% (+ 2.5%)
+        fixedFees: ETSY_CONFIG.listingFee + ETSY_CONFIG.processingFixed,
+        baseVariableRate: ETSY_CONFIG.transactionRate + ETSY_CONFIG.processingRate + conversionRate,
         offsiteRate: offsiteRate
     };
 }
 
 function calculateAll() {
-    const itemPrice = parseFloat(document.getElementById("item-price").value) || 0;
-    const shippingCharged = parseFloat(document.getElementById("shipping-charged").value) || 0;
-    const itemCost = parseFloat(document.getElementById("item-cost").value) || 0;
-    const shippingCost = parseFloat(document.getElementById("shipping-cost").value) || 0;
-    const targetMargin = parseFloat(document.getElementById("target-margin").value) || 0;
+    const itemPrice = Math.max(0, parseFloat(document.getElementById("item-price").value) || 0);
+    const shippingCharged = Math.max(0, parseFloat(document.getElementById("shipping-charged").value) || 0);
+    const itemCost = Math.max(0, parseFloat(document.getElementById("item-cost").value) || 0);
+    const shippingCost = Math.max(0, parseFloat(document.getElementById("shipping-cost").value) || 0);
+    const targetMargin = Math.max(0, parseFloat(document.getElementById("target-margin").value) || 0);
 
     const rates = getSelectedRates();
     const totalRevenue = itemPrice + shippingCharged;
     const totalProductCost = itemCost + shippingCost;
 
-    // 1. Cálculo Normal (Lucro atual)
     if (totalRevenue <= 0) {
-        updateUI(0, 0, 0, 0, 0, 0, 0, 0, 0);
+        updateUI(0, 0, 0, 0, 0, 0, 0, 0, 0, true);
     } else {
         const listingFee = ETSY_CONFIG.listingFee;
         const transactionFee = totalRevenue * ETSY_CONFIG.transactionRate;
@@ -52,10 +60,20 @@ function calculateAll() {
         const netProfit = totalRevenue - totalProductCost - totalFees;
         const profitMargin = (netProfit / totalRevenue) * 100;
 
-        updateUI(totalRevenue, listingFee, transactionFee, processingFee, conversionFee, offsiteAdsFee, totalFees, netProfit, profitMargin);
+        updateUI(
+            totalRevenue,
+            listingFee,
+            transactionFee,
+            processingFee,
+            conversionFee,
+            offsiteAdsFee,
+            totalFees,
+            netProfit,
+            profitMargin,
+            false
+        );
     }
 
-    // 2. Cálculo Reverso (Preço mínimo para atingir a margem desejada)
     calculateTargetPrice(totalProductCost, shippingCharged, targetMargin, rates);
 }
 
@@ -71,10 +89,8 @@ function calculateTargetPrice(totalProductCost, shippingCharged, targetMarginPer
         return;
     }
 
-    // Fórmulas: Receita = (Custos + TaxasFixas) / (1 - TaxasVariaveis - MargemAlvo)
     let requiredRevenue = (totalProductCost + rates.fixedFees) / (1 - totalVariableRateWithOffsite);
 
-    // Verifica se o Offsite Ads bateu no teto de US$ 100
     if (rates.offsiteRate > 0 && (requiredRevenue * rates.offsiteRate) > ETSY_CONFIG.offsiteAdsCap) {
         const variableWithoutOffsite = rates.baseVariableRate + targetMargin;
         if (variableWithoutOffsite >= 1) {
@@ -87,10 +103,10 @@ function calculateTargetPrice(totalProductCost, shippingCharged, targetMarginPer
 
     const recommendedItemPrice = Math.max(0, requiredRevenue - shippingCharged);
     recEl.textContent = "$" + recommendedItemPrice.toFixed(2);
-    noteEl.textContent = `Assuming $${shippingCharged.toFixed(2)} shipping charged to buyer.`;
+    noteEl.textContent = `Assuming $${shippingCharged.toFixed(2)} shipping charged to buyer (margin on total order).`;
 }
 
-function updateUI(revenue, listing, transaction, processing, conversion, offsite, totalFees, profit, margin) {
+function updateUI(revenue, listing, transaction, processing, conversion, offsite, totalFees, profit, margin, isEmpty) {
     const fmt = (val) => "$" + val.toFixed(2);
 
     document.getElementById("res-revenue").textContent = fmt(revenue);
@@ -107,7 +123,10 @@ function updateUI(revenue, listing, transaction, processing, conversion, offsite
     profitEl.textContent = fmt(profit);
     marginEl.textContent = margin.toFixed(1) + "%";
 
-    if (profit < 0) {
+    if (isEmpty) {
+        profitEl.style.color = "#64748b";
+        marginEl.style.color = "#64748b";
+    } else if (profit < 0) {
         profitEl.style.color = "#dc2626";
         marginEl.style.color = "#dc2626";
     } else {
