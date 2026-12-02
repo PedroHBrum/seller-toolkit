@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Etsy Fee & Profit Calculator (2026) — Seller Toolkit</title>
+    <title>Etsy Fee & Profit Calculator — Net Profit & Pricing | Seller Toolkit</title>
     <meta name="description" content="Calculate your exact Etsy seller fees, Offsite Ads impact, minimum price for target profit margin, and real net profit. 100% browser-based.">
     <style>
         :root { --primary: #f1641e; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
@@ -18,30 +18,23 @@
         .card { background: var(--card); padding: 24px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
         .form-group { margin-bottom: 14px; }
         label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
-        input[type="number"], select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+        input[type="number"], input[type="email"], select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
         .checkbox-group { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; margin-top: 10px; }
         .result-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
         .result-row.total { font-weight: 700; font-size: 1.1rem; border-top: 2px solid var(--border); border-bottom: none; padding-top: 12px; margin-top: 8px; }
         .highlight-box { background: #f1f5f9; padding: 16px; border-radius: 8px; margin-top: 16px; text-align: center; }
         .big-number { font-size: 1.9rem; font-weight: 800; display: block; }
         .target-box { background: #fff7ed; border: 1px solid #fed7aa; padding: 16px; border-radius: 8px; margin-top: 16px; }
-        .btn-print { width: 100%; margin-top: 16px; padding: 10px; background: #0f172a; color: #fff; border: none; border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+        .pdf-capture-box { margin-top: 16px; padding: 14px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; }
+        .pdf-capture-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .pdf-capture-row input[type="email"] { flex: 1; min-width: 180px; font-size: 0.94rem; }
+        .btn-print { padding: 9px 16px; background: #0f172a; color: #fff; border: none; border-radius: 6px; font-size: 0.94rem; font-weight: 600; cursor: pointer; }
         .btn-print:hover { background: #334155; }
+        .btn-print:disabled { opacity: 0.7; cursor: wait; }
         .guide-section { margin-top: 40px; background: var(--card); padding: 28px; border-radius: 12px; border: 1px solid var(--border); }
         .guide-section h2 { margin-top: 0; font-size: 1.4rem; color: #0f172a; }
         .guide-section h3 { font-size: 1.1rem; margin-bottom: 6px; color: #1e293b; }
         footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); text-align: center; }
-        @media print {
-            .btn-print, .privacy-badge, .guide-section { display: none; }
-            body { background: #fff; padding: 0; }
-            .card { box-shadow: none; border: 1px solid #ccc; }
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-<style>
         .menu-toggle { display: none; background: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; font-size: 0.9rem; font-weight: 600; color: #0f172a; cursor: pointer; }
         .nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; }
         .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
@@ -51,7 +44,16 @@
             .nav-links { display: none; width: 100%; flex-direction: column; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
             .nav-links.open { display: flex; }
         }
+        @media print {
+            nav, .pdf-capture-box, .privacy-badge, .guide-section { display: none !important; }
+            body { background: #fff; padding: 0; }
+            .card { box-shadow: none; border: 1px solid #ccc; }
+        }
     </style>
+</head>
+<body>
+
+<div class="container">
     <nav style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; background:var(--card); padding:14px 20px; border-radius:10px; border:1px solid var(--border); margin-bottom:24px;">
         <a href="index.html" style="font-weight:800; font-size:1.1rem; color:#0f172a; text-decoration:none;">Seller Toolkit</a>
         <button class="menu-toggle" type="button" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Toggle navigation">☰ Menu</button>
@@ -62,6 +64,7 @@
             <a href="pages/about.html">About</a>
         </div>
     </nav>
+
     <header>
         <h1>Etsy Fee & Profit Calculator</h1>
         <p class="subtitle">Calculators that tell sellers what to price, what to title and what to stop doing.</p>
@@ -147,17 +150,24 @@
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div>
                         <span style="font-size:0.85rem; font-weight:700; color:#9a3412; display:block;">MINIMUM ITEM PRICE FOR TARGET MARGIN</span>
-                        <small id="res-recommended-note" style="color:#7c2d12;">Assuming $5.00 shipping charged to buyer.</small>
+                        <small id="res-recommended-note" style="color:#7c2d12;">Based on your shipping charged input.</small>
                     </div>
                     <strong id="res-recommended-price" style="font-size:1.5rem; color:#c2410c;">$0.00</strong>
                 </div>
             </div>
 
-            <button class="btn-print" onclick="window.print()">Export / Save Scenario as PDF</button>
+            <div class="pdf-capture-box">
+                <label for="pdf-lead-email">Export / Save Scenario as PDF + Etsy Pricing Checklist</label>
+                <div class="pdf-capture-row">
+                    <input type="email" id="pdf-lead-email" placeholder="you@example.com" required>
+                    <button type="button" id="btn-export-pdf" class="btn-print" onclick="handlePdfLeadAndExport()">Download PDF</button>
+                </div>
+                <small id="pdf-lead-msg" style="display:block; margin-top:6px; color:var(--muted);">Enter your email to unlock instant PDF export & seller margin tips.</small>
+            </div>
         </div>
     </div>
 
-    <!-- Guia de Leitura (Regra de Construção #4) -->
+    <!-- Guia de Leitura -->
     <section class="guide-section">
         <h2>How to Read Your Etsy Fee Breakdown</h2>
         <p>Many sellers price their items based only on material costs and get surprised when their payout arrives. Here is what each line in your calculation means:</p>
@@ -175,7 +185,8 @@
     <footer>
         <div style="margin-bottom:10px;">
             <a href="index.html" style="color:var(--muted); margin:0 8px; text-decoration:none;">Fee Calculator</a>
-            <a href="tools/offsite-ads.html" style="color:var(--muted); margin:0 8px; text-decoration:none;">Offsite Ads Simulator</a>
+            <a href="tools/index.html" style="color:var(--muted); margin:0 8px; text-decoration:none;">Tools</a>
+            <a href="guides/index.html" style="color:var(--muted); margin:0 8px; text-decoration:none;">Guides</a>
             <a href="pages/about.html" style="color:var(--muted); margin:0 8px; text-decoration:none;">About</a>
             <a href="pages/privacy.html" style="color:var(--muted); margin:0 8px; text-decoration:none;">Privacy Policy</a>
             <a href="pages/terms.html" style="color:var(--muted); margin:0 8px; text-decoration:none;">Terms</a>
@@ -187,5 +198,56 @@
 
 <script src="rates.js"></script>
 <script src="app.js"></script>
+<script>
+const BREVO_FORM_URL = "https://b590c71f.sibforms.com/serve/MUIFAAU1Bp5boU8VODB3aOKnj0VPP15ycsNc5H23caQ8xe2KmrHgyrnQWG8uQQQTCOK0YNjrNQreWxNo9IWF4C9CvogikvCyxrqVtkcthVhdjRz0FwpnSS_MNuXb8ND1cJVglHRJOw4TYawTb5qSCXhz68_gSSVfngB9njHmZR_TfgxNJvaUQZ31KetjRTDoLKvLI6Xb-qYp-ldd";
+
+document.addEventListener("DOMContentLoaded", () => {
+    if (typeof ETSY_CONFIG !== "undefined") {
+        const updatedEl = document.getElementById("last-updated");
+        const linkEl = document.getElementById("official-fees-link");
+        if (updatedEl && !updatedEl.textContent.trim()) updatedEl.textContent = ETSY_CONFIG.lastUpdated;
+        if (linkEl && ETSY_CONFIG.officialUrl) linkEl.href = ETSY_CONFIG.officialUrl;
+    }
+});
+
+async function handlePdfLeadAndExport() {
+    const emailInput = document.getElementById("pdf-lead-email");
+    const msgEl = document.getElementById("pdf-lead-msg");
+    const btn = document.getElementById("btn-export-pdf");
+    const email = (emailInput.value || "").trim();
+
+    if (!email || !email.includes("@") || !email.includes(".")) {
+        msgEl.textContent = "Please enter a valid email address to download your PDF summary.";
+        msgEl.style.color = "#dc2626";
+        emailInput.focus();
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Preparing PDF...";
+    msgEl.textContent = "Saving your summary and opening PDF...";
+    msgEl.style.color = "#16a34a";
+
+    const formData = new FormData();
+    formData.append("EMAIL", email);
+    formData.append("email_address_check", "");
+    formData.append("locale", "en");
+
+    try {
+        await Promise.race([
+            fetch(BREVO_FORM_URL, {
+                method: "POST",
+                mode: "no-cors",
+                body: formData
+            }),
+            new Promise((resolve) => setTimeout(resolve, 800))
+        ]);
+    } catch (e) {}
+
+    btn.disabled = false;
+    btn.textContent = "Download PDF";
+    window.print();
+}
+</script>
 </body>
 </html>
