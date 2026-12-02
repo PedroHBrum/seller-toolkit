@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etsy 2.5% Currency Conversion Fee Explained (And How to Protect Your Margin) — Seller Toolkit</title>
+    <meta name="description" content="Learn when Etsy charges the 2.5% currency conversion fee, how it applies to your order total, and how to price products so exchange fees don't eat your profit.">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="container">
+    <nav>
+        <a class="brand" href="../index.html">Seller Toolkit</a>
+        <button class="menu-toggle" type="button" onclick="document.getElementById('nav-links').classList.toggle('open')">☰ Menu</button>
+        <div class="nav-links" id="nav-links">
+            <a href="../index.html">Fee Calculator</a>
+            <a href="../tools/index.html">Tools</a>
+            <a class="active" href="index.html">Guides</a>
+            <a href="../pages/about.html">About</a>
+        </div>
+    </nav>
+
+    <article>
+        <div class="meta">Etsy Fees Guide · Updated <span id="last-updated"></span></div>
+        <h1>Etsy 2.5% Currency Conversion Fee: When It Applies and How to Protect Your Margin</h1>
+        <p>If your Etsy shop lists items in a different currency than the bank account where you receive payouts, Etsy applies a <strong>2.5% currency conversion fee</strong> on the sale amount before depositing your funds. For cross-border sellers—especially those in Canada, the UK, Europe, and Australia pricing in USD—this fee quietly shrinks net profit on every order.</p>
+
+        <div class="cta-box">
+            <strong>Check your real net payout:</strong> Use our <a href="../index.html">Etsy Fee & Profit Calculator</a> to test your retail price, shipping, and product costs before publishing a listing.
+        </div>
+
+        <h2>When Does the 2.5% Currency Conversion Fee Trigger?</h2>
+        <p>The fee is triggered by a mismatch between your <strong>listing currency</strong> and your <strong>payment account currency</strong>:</p>
+        <table>
+            <thead>
+                <tr><th>Scenario</th><th>2.5% Fee Charged?</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Shop lists in USD, bank account is in CAD / GBP / EUR</td><td><strong>Yes (2.5%)</strong></td><td>Etsy converts your USD sale proceeds into your local payout currency.</td></tr>
+                <tr><td>Shop lists in CAD, US buyer pays in USD at checkout</td><td><strong>No</strong></td><td>Your listing currency matches your bank account currency; the buyer pays conversion at checkout.</td></tr>
+                <tr><td>Shop lists in USD, US bank account receives USD</td><td><strong>No</strong></td><td>No currency conversion occurs on the seller side.</td></tr>
+            </tbody>
+        </table>
+
+        <h2>What Amount Is the 2.5% Calculated On?</h2>
+        <p>Like Etsy's 6.5% transaction fee and payment processing fee, percentage fees are assessed against the <strong>total order value</strong> paid by the buyer (item price + shipping charged + gift wrap), not just the base item price.</p>
+        <p>For example, on a <strong>$40.00 total order</strong> ($34 item + $6 shipping), a 2.5% conversion fee deducts an extra <strong>$1.00</strong> on top of listing, transaction, and payment processing fees.</p>
+
+        <h2>3 Ways to Protect Your Profit Margin</h2>
+        <ol>
+            <li><strong>Build the 2.5% into your target margin:</strong> When using our <a href="../index.html">Fee & Profit Calculator</a>, raise your target net margin by 2.5%–3% so your floor price absorbs conversion automatically.</li>
+            <li><strong>Test Offsite Ads + conversion together:</strong> If an international order also comes through a 15% or 12% Offsite Ad click, total fees can cross 25%. Run your numbers in the <a href="../tools/offsite-ads.html">Offsite Ads Break-Even Simulator</a> first.</li>
+            <li><strong>Compare listing in your local currency vs. USD:</strong> Listing in your bank account's currency eliminates the 2.5% seller conversion fee, though international buyers will see converted prices at checkout.</li>
+        </ol>
+
+        <p>Want the full breakdown of all seller charges? Read <a href="etsy-fees-explained.html">Etsy Fees Explained: What You Actually Keep From a Sale</a>.</p>
+        <p style="margin-top:24px; font-size:0.9rem; color:var(--muted);">Verify current conversion rules on the <a id="official-fees-link" href="#" target="_blank" rel="noopener">Official Etsy Fees Page</a>. Estimates only — not financial or tax advice.</p>
+    </article>
+
+    <footer>
+        <div>
+            <a href="../index.html">Fee Calculator</a>
+            <a href="../tools/index.html">Tools</a>
+            <a href="index.html">Guides</a>
+            <a href="../pages/about.html">About</a>
+            <a href="../pages/privacy.html">Privacy Policy</a>
+            <a href="../pages/terms.html">Terms</a>
+        </div>
+        <p style="margin-top:10px;">Estimates only — not financial, accounting, or tax advice. Not affiliated with Etsy, Inc.</p>
+    </footer>
+</div>
+<script src="../rates.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("last-updated").textContent = ETSY_CONFIG.lastUpdated;
+    document.getElementById("official-fees-link").href = ETSY_CONFIG.officialUrl;
+});
+</script>
+</body>
+</html>
