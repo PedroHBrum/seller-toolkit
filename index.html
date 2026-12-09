@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etsy Fee & Profit Calculator — Net Profit & Pricing | Seller Toolkit</title>
+    <meta name="description" content="Calculate your exact Etsy seller fees, Offsite Ads impact, minimum price for target profit margin, and real net profit. 100% browser-based.">
+    <link rel="canonical" href="https://seller-toolkit.pedro89tr41.workers.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Seller Toolkit">
+    <meta property="og:title" content="Etsy Fee & Profit Calculator — Net Profit & Pricing">
+    <meta property="og:description" content="Calculate your exact Etsy seller fees, Offsite Ads impact, minimum price for target profit margin, and real net profit. 100% browser-based.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Etsy Fee & Profit Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Calculate Etsy listing, transaction, payment processing, currency conversion and Offsite Ads fees, net profit and the minimum price for a target margin.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <a class="brand" href="index.html">Seller Toolkit</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-links">☰ Menu</button>
+        <div class="nav-links" id="nav-links">
+            <a class="active" href="index.html">Fee Calculator</a>
+            <a href="tools/index.html">Tools</a>
+            <a href="guides/index.html">Guides</a>
+            <a href="pages/about.html">About</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Etsy Fee & Profit Calculator</h1>
+        <p class="subtitle">Calculators that tell sellers what to price, what to title and what to stop doing.</p>
+        <span class="privacy-badge">100% Browser-Based: Your numbers never leave your device</span>
+    </header>
+
+    <main class="grid">
+        <!-- Inputs -->
+        <div class="card" id="calc-inputs">
+            <h2>1. Sale & Cost Details (USD)</h2>
+
+            <div class="form-group">
+                <label for="item-price">Item Selling Price ($)</label>
+                <input type="number" id="item-price" value="30.00" step="0.01" min="0" inputmode="decimal">
+            </div>
+
+            <div class="form-group">
+                <label for="shipping-charged">Shipping Charged to Buyer ($)</label>
+                <input type="number" id="shipping-charged" value="5.00" step="0.01" min="0" inputmode="decimal">
+                <small class="hint">Set to $0 if you offer Free Shipping.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="item-cost">Product / Material / POD Cost ($)</label>
+                <input type="number" id="item-cost" value="10.00" step="0.01" min="0" inputmode="decimal">
+            </div>
+
+            <div class="form-group">
+                <label for="shipping-cost">Your Actual Shipping Cost ($)</label>
+                <input type="number" id="shipping-cost" value="4.50" step="0.01" min="0" inputmode="decimal">
+            </div>
+
+            <div class="form-group">
+                <label for="offsite-ads">Offsite Ads Attribution</label>
+                <select id="offsite-ads">
+                    <option value="0">None (Organic / Direct Sale)</option>
+                    <option value="15">15% Fee (Shops under $10k/year)</option>
+                    <option value="12">12% Fee (Shops over $10k/year)</option>
+                </select>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="currency-conversion">
+                <label for="currency-conversion" id="lbl-conversion-check">Apply 2.5% Currency Conversion Fee</label>
+            </div>
+
+            <hr class="divider">
+
+            <div class="form-group" style="margin-bottom:0;">
+                <label for="target-margin">Target Net Profit Margin (%)</label>
+                <input type="number" id="target-margin" value="30" step="1" min="0" max="90" inputmode="decimal">
+                <small class="hint">Used to calculate your minimum required item price.</small>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="card">
+            <h2>2. Fee Breakdown & Net Profit</h2>
+
+            <div aria-live="polite">
+                <div class="result-row"><span>Total Order Revenue:</span> <strong id="res-revenue">$0.00</strong></div>
+                <div class="result-row"><span id="lbl-listing">Listing Fee ($0.20):</span> <span id="res-listing">$0.00</span></div>
+                <div class="result-row"><span id="lbl-transaction">Transaction Fee (6.5%):</span> <span id="res-transaction">$0.00</span></div>
+                <div class="result-row"><span id="lbl-processing">Payment Processing (3% + $0.25):</span> <span id="res-processing">$0.00</span></div>
+                <div class="result-row"><span id="lbl-conversion">Currency Conversion (2.5%):</span> <span id="res-conversion">$0.00</span></div>
+                <div class="result-row"><span>Offsite Ads Fee:</span> <span id="res-offsite">$0.00</span></div>
+
+                <div class="result-row total"><span>Total Etsy Fees:</span> <span id="res-total-fees" class="fees-total">$0.00</span></div>
+
+                <div class="highlight-box">
+                    <div class="highlight-row">
+                        <div>
+                            <span class="metric-label">NET PROFIT</span>
+                            <span class="big-number" id="res-profit">$0.00</span>
+                        </div>
+                        <div>
+                            <span class="metric-label">PROFIT MARGIN</span>
+                            <span class="big-number" id="res-margin">0.0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="target-box">
+                    <div class="target-row">
+                        <div>
+                            <span class="target-title">MINIMUM ITEM PRICE FOR TARGET MARGIN</span>
+                            <small id="res-recommended-note" class="target-note">Based on your shipping charged input.</small>
+                        </div>
+                        <strong id="res-recommended-price" class="target-price">$0.00</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-capture-box">
+                <label for="pdf-lead-email">Export / Save Scenario as PDF + Etsy Pricing Checklist</label>
+                <div class="pdf-capture-row">
+                    <input type="email" id="pdf-lead-email" placeholder="you@example.com" autocomplete="email" required>
+                    <button type="button" id="btn-export-pdf" class="btn-print">Download PDF</button>
+                </div>
+                <small id="pdf-lead-msg" class="pdf-msg" aria-live="polite">Enter your email to unlock instant PDF export & seller margin tips.</small>
+                <small class="pdf-msg">By continuing you agree to receive the checklist and occasional emails from Seller Toolkit (some may include affiliate links). Unsubscribe anytime. See our <a href="pages/privacy.html">Privacy Policy</a>.</small>
+            </div>
+        </div>
+    </main>
+
+    <!-- Reading guide -->
+    <section class="guide-section">
+        <h2>How to Read Your Etsy Fee Breakdown</h2>
+        <p>Many sellers price their items based only on material costs and get surprised when their payout arrives. Here is what each line in your calculation means:</p>
+
+        <h3>1. Etsy Charges Fees on Shipping Too</h3>
+        <p>The <strong>6.5% transaction fee</strong> and <strong>3% + $0.25 payment processing fee</strong> apply to the <em>total amount</em> the buyer pays—including shipping. If you offer "Free Shipping," make sure your actual postage cost is baked into the Item Selling Price.</p>
+
+        <h3>2. The Offsite Ads Surprise (12% or 15%)</h3>
+        <p>When a buyer clicks an Etsy ad on Google, Facebook, or Pinterest and buys from your shop within 30 days, Etsy charges an extra 15% (or 12% if your shop made over $10,000 in the past 12 months), capped at $100 per order. Test your prices with Offsite Ads turned on in the calculator above to make sure a single ad click doesn't wipe out your profit.</p>
+
+        <h3>3. Using the Minimum Item Price Box</h3>
+        <p>If your current profit margin is below 25%–30%, it is difficult to run sales discounts or absorb occasional returns. Enter your ideal margin in the left panel to see the exact price tag required to protect your profit.</p>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Fee Calculator</a>
+            <a href="tools/index.html">Tools</a>
+            <a href="guides/index.html">Guides</a>
+            <a href="pages/about.html">About</a>
+            <a href="pages/privacy.html">Privacy Policy</a>
+            <a href="pages/terms.html">Terms</a>
+        </div>
+        <p><strong>Fee Schedule Last Updated:</strong> <span data-last-updated>November 27, 2026</span> | <a data-official-fees href="https://help.etsy.com/hc/en-us/articles/115014483627" target="_blank" rel="noopener">Verify on Official Etsy Fees Page</a></p>
+        <p><strong>Disclaimer:</strong> Calculations are estimates for planning purposes only and do not constitute financial or tax advice. Not affiliated with Etsy, Inc.</p>
+    </footer>
+</div>
+
+<script src="rates.js"></script>
+<script src="calc.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script>
+const BREVO_FORM_URL = "https://b590c71f.sibforms.com/serve/MUIFAAU1Bp5boU8VODB3aOKnj0VPP15ycsNc5H23caQ8xe2KmrHgyrnQWG8uQQQTCOK0YNjrNQreWxNo9IWF4C9CvogikvCyxrqVtkcthVhdjRz0FwpnSS_MNuXb8ND1cJVglHRJOw4TYawTb5qSCXhz68_gSSVfngB9njHmZR_TfgxNJvaUQZ31KetjRTDoLKvLI6Xb-qYp-ldd";
+
+document.getElementById("btn-export-pdf").addEventListener("click", handlePdfLeadAndExport);
+document.getElementById("pdf-lead-email").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); handlePdfLeadAndExport(); }
+});
+
+async function handlePdfLeadAndExport() {
+    const emailInput = document.getElementById("pdf-lead-email");
+    const msgEl = document.getElementById("pdf-lead-msg");
+    const btn = document.getElementById("btn-export-pdf");
+    const email = (emailInput.value || "").trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msgEl.textContent = "Please enter a valid email address to download your PDF summary.";
+        msgEl.style.color = "#b91c1c";
+        emailInput.focus();
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Preparing PDF...";
+    msgEl.textContent = "Saving your summary and opening PDF...";
+    msgEl.style.color = "#15803d";
+
+    const formData = new FormData();
+    formData.append("EMAIL", email);
+    formData.append("email_address_check", "");
+    formData.append("locale", "en");
+
+    try {
+        await Promise.race([
+            fetch(BREVO_FORM_URL, { method: "POST", mode: "no-cors", body: formData }),
+            new Promise((resolve) => setTimeout(resolve, 800))
+        ]);
+    } catch (e) {}
+
+    btn.disabled = false;
+    btn.textContent = "Download PDF";
+    msgEl.textContent = "Done. In the print window choose “Save as PDF”. Check your inbox for the checklist.";
+    window.print();
+}
+</script>
+</body>
+</html>
