@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POD Profit Comparator for Etsy: Printify vs Printful and More — Seller Toolkit</title>
+    <meta name="description" content="Compare print-on-demand providers on the same Etsy listing. Enter each provider's base cost and shipping to see net profit, margin and the minimum price after Etsy fees.">
+    <link rel="canonical" href="https://seller-toolkit-app.pages.dev/tools/pod-profit-comparator">
+    <meta property="og:url" content="https://seller-toolkit-app.pages.dev/tools/pod-profit-comparator">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Seller Toolkit">
+    <meta property="og:title" content="POD Profit Comparator for Etsy">
+    <meta property="og:description" content="Compare print-on-demand providers on the same Etsy listing. Enter each provider's base cost and shipping to see net profit, margin and the minimum price after Etsy fees.">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"POD Profit Comparator","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Side-by-side Etsy profit comparison of two print-on-demand providers for the same listing.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
+</head>
+<body>
+<div class="container">
+    <nav>
+        <a class="brand" href="../index.html">Seller Toolkit</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-links">☰ Menu</button>
+        <div class="nav-links" id="nav-links">
+            <a href="../index.html">Fee Calculator</a>
+            <a class="active" href="index.html">Tools</a>
+            <a href="../guides/index.html">Guides</a>
+            <a href="../pages/about.html">About</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>POD Profit Comparator</h1>
+        <p class="subtitle">Same Etsy listing, two print-on-demand providers: which one leaves you more profit?</p>
+        <span class="privacy-badge">100% Browser-Based: Your numbers never leave your device</span>
+    </header>
+
+    <main>
+        <div class="card" id="pod-inputs">
+            <h2>1. Your Listing (USD)</h2>
+            <div class="input-grid">
+                <div>
+                    <label for="p-price">Item Selling Price ($)</label>
+                    <input type="number" id="p-price" value="29.99" step="0.01" min="0" inputmode="decimal">
+                </div>
+                <div>
+                    <label for="p-ship-charged">Shipping Charged to Buyer ($)</label>
+                    <input type="number" id="p-ship-charged" value="0.00" step="0.01" min="0" inputmode="decimal">
+                </div>
+                <div>
+                    <label for="p-ads">Sale Source</label>
+                    <select id="p-ads">
+                        <option value="0">Organic sale (no Offsite Ads)</option>
+                        <option value="15">Offsite Ads sale (15%)</option>
+                        <option value="12">Offsite Ads sale (12%)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="p-conv">Currency Conversion (2.5%)</label>
+                    <select id="p-conv">
+                        <option value="0">Not applicable</option>
+                        <option value="1">Applies to this order</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="p-target">Target Net Margin (%)</label>
+                    <input type="number" id="p-target" value="30" step="1" min="0" max="90" inputmode="decimal">
+                </div>
+                <div>
+                    <label for="p-orders">Orders per Month (optional)</label>
+                    <input type="number" id="p-orders" value="50" step="1" min="0" inputmode="numeric">
+                </div>
+            </div>
+        </div>
+
+        <div class="compare-grid">
+            <div class="card" id="prov-a">
+                <h2>2. Provider A</h2>
+                <label for="a-name">Name (optional)</label>
+                <input type="text" id="a-name" value="Provider A" maxlength="30">
+                <label for="a-base">Product + Print Cost ($)</label>
+                <input type="number" id="a-base" value="12.50" step="0.01" min="0" inputmode="decimal">
+                <label for="a-ship">Shipping Cost You Pay ($)</label>
+                <input type="number" id="a-ship" value="4.75" step="0.01" min="0" inputmode="decimal">
+                <label for="a-extra">Other Costs per Order ($)</label>
+                <input type="number" id="a-extra" value="0.00" step="0.01" min="0" inputmode="decimal">
+                <small class="hint">Subscription fees, packaging inserts, branding. Optional.</small>
+            </div>
+            <div class="card" id="prov-b">
+                <h2>3. Provider B</h2>
+                <label for="b-name">Name (optional)</label>
+                <input type="text" id="b-name" value="Provider B" maxlength="30">
+                <label for="b-base">Product + Print Cost ($)</label>
+                <input type="number" id="b-base" value="10.90" step="0.01" min="0" inputmode="decimal">
+                <label for="b-ship">Shipping Cost You Pay ($)</label>
+                <input type="number" id="b-ship" value="5.60" step="0.01" min="0" inputmode="decimal">
+                <label for="b-extra">Other Costs per Order ($)</label>
+                <input type="number" id="b-extra" value="0.00" step="0.01" min="0" inputmode="decimal">
+                <small class="hint">Subscription fees, packaging inserts, branding. Optional.</small>
+            </div>
+        </div>
+        <p class="note">The default numbers are placeholders, not real quotes. Copy your actual base cost and shipping cost from each provider's own pricing page or order checkout before you decide.</p>
+
+        <div class="compare-grid" aria-live="polite">
+            <div class="compare-card">
+                <span class="scenario-tag organic" id="a-tag">Provider A</span>
+                <h3>Result</h3>
+                <div class="result-row"><span>Order Total:</span> <strong id="a-rev">$0.00</strong></div>
+                <div class="result-row"><span>Provider Costs:</span> <span id="a-cost">$0.00</span></div>
+                <div class="result-row"><span>Etsy Fees:</span> <span id="a-fees">$0.00</span></div>
+                <div class="result-row"><span>Minimum Price for Target:</span> <strong id="a-min">$0.00</strong></div>
+                <div style="margin-top:14px;">
+                    <span class="metric-label">NET PROFIT &amp; MARGIN</span>
+                    <span class="big-metric" id="a-profit">$0.00 (0.0%)</span>
+                </div>
+            </div>
+            <div class="compare-card ad-side">
+                <span class="scenario-tag ads" id="b-tag">Provider B</span>
+                <h3>Result</h3>
+                <div class="result-row"><span>Order Total:</span> <strong id="b-rev">$0.00</strong></div>
+                <div class="result-row"><span>Provider Costs:</span> <span id="b-cost">$0.00</span></div>
+                <div class="result-row"><span>Etsy Fees:</span> <span id="b-fees">$0.00</span></div>
+                <div class="result-row"><span>Minimum Price for Target:</span> <strong id="b-min">$0.00</strong></div>
+                <div style="margin-top:14px;">
+                    <span class="metric-label">NET PROFIT &amp; MARGIN</span>
+                    <span class="big-metric" id="b-profit">$0.00 (0.0%)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="verdict-box" id="verdict-box" aria-live="polite">
+            <strong>Verdict:</strong> <span id="verdict-text">Enter your numbers to compare the providers.</span>
+        </div>
+
+        <section class="guide-section">
+            <h2>What to Compare Besides the Base Price</h2>
+            <p>The cheapest base cost is not always the most profitable provider. Shipping often decides it, especially when you offer free shipping, because the postage comes out of your margin. Compare the <strong>total cost of one real order</strong>: product, print, shipping and anything else the provider charges.</p>
+            <ul>
+                <li><strong>Shipping for a second item:</strong> some providers charge a lower rate for each extra item in the same order, which matters if buyers add to cart.</li>
+                <li><strong>Subscriptions:</strong> a monthly plan that lowers base costs only pays off above a certain number of orders. Put the plan cost into "Other Costs" divided by your monthly orders.</li>
+                <li><strong>Quality and delivery time:</strong> one cheap order that arrives late or damaged can cost more in refunds and reviews than you saved.</li>
+                <li><strong>Etsy fees apply to the total:</strong> item plus shipping charged. See <a href="../guides/etsy-print-on-demand-profit-guide.html">the POD profit guide</a> and <a href="../guides/etsy-free-shipping-pricing.html">how to price with free shipping</a>.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="../index.html">Fee Calculator</a>
+            <a href="index.html">Tools</a>
+            <a href="../guides/index.html">Guides</a>
+            <a href="../pages/about.html">About</a>
+            <a href="../pages/privacy.html">Privacy Policy</a>
+            <a href="../pages/terms.html">Terms</a>
+        </div>
+        <p><strong>Fee Schedule Last Updated:</strong> <span data-last-updated>November 27, 2026</span> | <a data-official-fees href="https://help.etsy.com/hc/en-us/articles/115014483627" target="_blank" rel="noopener">Official Etsy Fees</a></p>
+        <p>Estimates only — not financial, accounting, or tax advice. Not affiliated with Etsy, Inc. or any print-on-demand provider.</p>
+    </footer>
+</div>
+
+<script src="../rates.js"></script>
+<script src="../calc.js"></script>
+<script src="../site.js"></script>
+<script>
+(function () {
+    "use strict";
+    function $(id) { return document.getElementById(id); }
+    function money(v) { return (v < 0 ? "-" : "") + "$" + Math.abs(v).toFixed(2); }
+    function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+    function nameOf(id, fallback) { var v = $(id).value.trim(); return v || fallback; }
+
+    function run(prefix) {
+        var common = {
+            itemPrice: $("p-price").value,
+            shippingCharged: $("p-ship-charged").value,
+            offsiteOption: $("p-ads").value,
+            currencyConversion: $("p-conv").value === "1"
+        };
+        var input = Object.assign({
+            itemCost: num(prefix + "-base") + num(prefix + "-extra"),
+            shippingCost: num(prefix + "-ship")
+        }, common);
+        var order = EtsyCalc.computeOrder(input, ETSY_CONFIG);
+        var min = EtsyCalc.minimumItemPrice(input, $("p-target").value, ETSY_CONFIG);
+        return { order: order, min: min };
+    }
+
+    function minText(m) {
+        if (m.impossible) return "Not reachable";
+        if (m.shippingCoversAll) return "$0.00 (shipping covers it)";
+        return money(m.itemPrice);
+    }
+
+    function show(prefix, r) {
+        var o = r.order;
+        $(prefix + "-rev").textContent = money(o.revenue);
+        $(prefix + "-cost").textContent = money(o.productCost);
+        $(prefix + "-fees").textContent = money(o.totalFees);
+        $(prefix + "-min").textContent = minText(r.min);
+        $(prefix + "-profit").textContent = money(o.netProfit) + " (" + o.margin.toFixed(1) + "%)";
+        $(prefix + "-profit").style.color = o.netProfit < 0 ? "#b91c1c" : "#15803d";
+    }
+
+    function setBox(bg, border) { $("verdict-box").style.background = bg; $("verdict-box").style.borderColor = border; }
+
+    function update() {
+        var nA = nameOf("a-name", "Provider A"), nB = nameOf("b-name", "Provider B");
+        $("a-tag").textContent = nA; $("b-tag").textContent = nB;
+        var a = run("a"), b = run("b");
+        var verdict = $("verdict-text");
+        if (a.order.isEmpty) {
+            ["a", "b"].forEach(function (p) {
+                ["rev", "cost", "fees", "min"].forEach(function (k) { $(p + "-" + k).textContent = "$0.00"; });
+                $(p + "-profit").textContent = "$0.00 (0.0%)";
+            });
+            setBox("#f1f5f9", "#e2e8f0");
+            verdict.textContent = "Enter your numbers to compare the providers.";
+            return;
+        }
+        show("a", a); show("b", b);
+
+        var diff = Math.round((a.order.netProfit - b.order.netProfit) * 100) / 100;
+        var orders = num("p-orders");
+        if (Math.abs(diff) < 0.005) {
+            var tieLoss = a.order.netProfit < 0;
+            setBox(tieLoss ? "#fef2f2" : "#f1f5f9", tieLoss ? "#fecaca" : "#e2e8f0");
+            verdict.innerHTML = "<strong>It is a tie.</strong> Both providers leave you the same profit per order (" + money(a.order.netProfit) + ")." + (tieLoss ? " That is a loss at this price, so raise it." : " Choose on quality, speed and reliability.");
+            return;
+        }
+        var winner = diff > 0 ? nA : nB, loser = diff > 0 ? nB : nA;
+        var win = diff > 0 ? a : b;
+        var monthly = orders > 0 ? " Over <strong>" + orders + "</strong> orders a month that is about <strong>" + money(Math.abs(diff) * orders) + "</strong>." : "";
+        var text = "<strong>" + winner + "</strong> leaves you <strong>" + money(Math.abs(diff)) + " more</strong> per order than " + loser + "." + monthly;
+        if (win.order.netProfit < 0) {
+            setBox("#fef2f2", "#fecaca");
+            text += " Warning: even the better option loses money at this price.";
+        } else if (win.order.margin < parseFloat($("p-target").value || 0)) {
+            setBox("#fffbeb", "#fde68a");
+            text += " The better option is still below your target margin; see the minimum price above.";
+        } else {
+            setBox("#f0fdf4", "#bbf7d0");
+        }
+        verdict.innerHTML = text;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("#pod-inputs input, #pod-inputs select, #prov-a input, #prov-b input").forEach(function (el) {
+            el.addEventListener("input", update);
+            el.addEventListener("change", update);
+        });
+        update();
+    });
+})();
+</script>
+</body>
+</html>
