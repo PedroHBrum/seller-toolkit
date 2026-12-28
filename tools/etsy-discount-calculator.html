@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etsy Discount & Sale Price Calculator | Seller Toolkit</title>
+<meta name="description" content="See how an Etsy sale discount changes fees, net profit and margin, and find the maximum discount that still protects your target margin.">
+<link rel="canonical" href="https://seller-toolkit-app.pages.dev/tools/etsy-discount-calculator">
+<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:auto;padding:24px;line-height:1.6;color:#17202a}label{display:block;margin:14px 0 4px;font-weight:600}input,select{width:100%;padding:10px;box-sizing:border-box}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:640px){.grid{grid-template-columns:1fr}}.out{background:#f6f7f8;border-radius:12px;padding:18px}strong.big{font-size:1.6rem}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Etsy Discount & Sale Price Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body>
+<nav><a href="/">Seller Toolkit</a></nav>
+<h1>Etsy Discount &amp; Sale Price Calculator</h1>
+<p>Running a sale? Etsy percentage fees shrink with the discounted price, but your product and shipping costs do not. See the real profit after the discount — and the deepest discount that still protects your target margin.</p>
+<div class="grid"><section>
+<label>Item price before discount ($) <input id="price" type="number" min="0" step="0.01" value="25"></label>
+<label>Discount (%) <input id="discount" type="number" min="0" max="90" step="1" value="20"></label>
+<label>Shipping charged to buyer ($) <input id="shipCharged" type="number" min="0" step="0.01" value="5"></label>
+<label>Product / material / POD cost ($) <input id="cost" type="number" min="0" step="0.01" value="12"></label>
+<label>Your actual shipping cost ($) <input id="shipCost" type="number" min="0" step="0.01" value="0"></label>
+<label>Quantity <input id="qty" type="number" min="1" step="1" value="1"></label>
+<label>Offsite Ads <select id="offsite"><option value="0">None</option><option value="0.15">15%</option><option value="0.12">12%</option></select></label>
+<label><input id="conversion" type="checkbox" style="width:auto"> Apply 2.5% currency conversion fee</label>
+<label>Target net margin (%) <input id="target" type="number" min="0" max="90" step="1" value="30"></label>
+</section>
+<section class="out" aria-live="polite">
+<p>Sale price: <strong id="salePrice"></strong></p>
+<p>Total order revenue: <strong id="revenue"></strong></p>
+<p>Total Etsy fees: <strong id="fees"></strong></p>
+<p>Net profit: <br><strong class="big" id="profit"></strong></p>
+<p>Profit margin: <strong id="margin"></strong></p>
+<p>Maximum discount for target margin: <strong id="maxDiscount"></strong></p>
+<p id="verdict"></p>
+</section></div>
+<h2>How it works</h2>
+<p>Fees used: listing $0.20 per item, transaction 6.5% and payment processing 3% + $0.25 on the amount the buyer pays (discounted price + shipping charged), optional 2.5% currency conversion, optional Offsite Ads capped at $100 per order. Rates checked 2026-12-24; verify current Etsy fees before pricing. Estimate only, not affiliated with Etsy, Inc.</p>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>'$'+n.toFixed(2);
+function calc(d){
+ const price=+$('price').value||0, ship=+$('shipCharged').value||0, qty=Math.max(1,+$('qty').value||1);
+ const sale=price*(1-d/100), revenue=(sale+ship)*qty;
+ const pct=0.065+0.03+($('conversion').checked?0.025:0);
+ let fees=0.20*qty+revenue*pct+0.25+Math.min(100,revenue*(+$('offsite').value));
+ const costs=((+$('cost').value||0)+(+$('shipCost').value||0))*qty;
+ const profit=revenue-fees-costs;
+ return {sale,revenue,fees,profit,margin:revenue?profit/revenue*100:0};
+}
+function update(){
+ const r=calc(+$('discount').value||0), target=+$('target').value||0;
+ $('salePrice').textContent=fmt(r.sale);$('revenue').textContent=fmt(r.revenue);
+ $('fees').textContent=fmt(r.fees);$('profit').textContent=fmt(r.profit);
+ $('margin').textContent=r.margin.toFixed(1)+'%';
+ let lo=0,hi=90;
+ if(calc(0).margin<target){$('maxDiscount').textContent='0% - already below target at full price';}
+ else{for(let i=0;i<40;i++){const mid=(lo+hi)/2;calc(mid).margin>=target?lo=mid:hi=mid;}
+ $('maxDiscount').textContent=lo.toFixed(1)+'%';}
+ $('verdict').textContent=r.profit<0?'This discount loses money on every order.':(r.margin>=target?'This discount still protects your target margin.':'Profitable, but below your target margin.');
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));update();
+</script></body></html>
